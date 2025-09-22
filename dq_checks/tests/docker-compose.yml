@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mydwh:
+    image: bitnami/postgresql:11.13.0
+    container_name: mydwh
+    restart: always
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgresql_data:/bitnami/postgresql
+    environment:
+      - POSTGRESQL_USERNAME=postgres
+      - POSTGRESQL_PASSWORD=password123
+      - ALLOW_EMPTY_PASSWORD=no
+
+  pgadmin4:
+    image: dpage/pgadmin4
+    container_name: pgadmin4
+    restart: always
+    ports:
+      - '5050:80'
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=password123
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - mydwh
+
+volumes:
+  postgresql_data:
+  pgadmin_data:
