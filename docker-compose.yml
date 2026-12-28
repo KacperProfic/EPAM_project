@@ -1,0 +1,14 @@
+services:
+  dwh:
+    image: postgres:16
+    container_name: rpeb_dwh
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres   # local development only
+    volumes:
+      - ./data:/data:ro
+      - dwh_data:/var/lib/postgresql/data
+
+volumes:
+  dwh_data:
